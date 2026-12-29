@@ -14,7 +14,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY patches /patches
 
 # Setup base
-ARG GROCY_VERSION="v4.7.1"
+ARG GROCY_VERSION="v4.8.1"
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache \
