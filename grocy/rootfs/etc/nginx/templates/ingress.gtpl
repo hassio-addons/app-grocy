@@ -17,8 +17,10 @@ server {
 
         {{ if .grocy_user }}
         fastcgi_param GROCY_AUTH_CLASS "Grocy\Middleware\Auth\ReverseProxyAuthMiddleware";
+        # Not as a header, as visitors can send those themselves
+        fastcgi_param GROCY_REVERSE_PROXY_AUTH_USE_ENV true;
         fastcgi_param GROCY_REVERSE_PROXY_AUTH_HEADER REMOTE_USER;
-        fastcgi_param HTTP_REMOTE_USER {{ .grocy_user }};
+        fastcgi_param REMOTE_USER {{ .grocy_user }};
         {{ end }}
 
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
