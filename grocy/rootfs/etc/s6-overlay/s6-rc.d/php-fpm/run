@@ -6,8 +6,8 @@
 # ==============================================================================
 declare caldayweek
 declare mealday
-export GROCY_CULTURE
 export GROCY_CURRENCY
+export GROCY_DEFAULT_LOCALE
 export GROCY_ENTRY_PAGE
 export GROCY_GROCYCODE_TYPE
 
@@ -132,9 +132,15 @@ if bashio::config.has_value 'printers.thermal_printer.port'; then
     export GROCY_TPRINTER_PORT
 fi
 
-GROCY_CULTURE=$(bashio::config "culture")
 GROCY_CURRENCY=$(bashio::config "currency")
+GROCY_DEFAULT_LOCALE=$(bashio::config "culture")
 GROCY_ENTRY_PAGE=$(bashio::config 'entry_page')
 GROCY_GROCYCODE_TYPE=$(bashio::config 'grocycode_type')
+
+# Grocy renamed these, and doesn't work at all with a locale it doesn't know
+case "${GROCY_DEFAULT_LOCALE}" in
+    et) GROCY_DEFAULT_LOCALE="et_EE" ;;
+    ro) GROCY_DEFAULT_LOCALE="ro_RO" ;;
+esac
 
 exec php-fpm85 -R --nodaemonize
