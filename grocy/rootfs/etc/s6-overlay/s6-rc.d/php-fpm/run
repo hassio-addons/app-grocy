@@ -106,8 +106,16 @@ if bashio::config.false 'printers.label_printer.run_server'; then
 fi
 
 if bashio::config.has_value 'printers.label_printer.params'; then
-    GROCY_LABEL_PRINTER_PARAMS="$(bashio::config 'printers.label_printer.params')"
-    export GROCY_LABEL_PRINTER_PARAMS
+    # Printing fails if Grocy gets anything else than a JSON object
+    if GROCY_LABEL_PRINTER_PARAMS=$(bashio::config 'printers.label_printer.params' \
+        | jq -c -e -s 'select(length == 1)[0] | objects' 2>/dev/null)
+    then
+        export GROCY_LABEL_PRINTER_PARAMS
+    else
+        bashio::log.warning \
+            "Ignoring the 'printers.label_printer.params' option:" \
+            "it is not a JSON object, like {\"font_size\": 40}"
+    fi
 fi
 
 if bashio::config.true 'printers.label_printer.hook_json'; then
