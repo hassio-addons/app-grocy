@@ -70,7 +70,6 @@ schema:
       webhook: str?
       run_server: bool?
       params: str?
-      hook_json: bool?
     thermal_printer:
       enabled: bool
       ip: str?
