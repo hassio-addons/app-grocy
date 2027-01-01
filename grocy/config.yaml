@@ -45,7 +45,6 @@ options:
     stock_price_tracking: true
     stock_product_freezing: true
     stock_product_opened_tracking: true
-    stock_count_opened_products_against_minimum_stock_amount: true
   ssl: true
   certfile: fullchain.pem
   keyfile: privkey.pem
@@ -88,7 +87,6 @@ schema:
     stock_price_tracking: bool
     stock_product_freezing: bool
     stock_product_opened_tracking: bool
-    stock_count_opened_products_against_minimum_stock_amount: bool
   ssl: bool
   certfile: str
   keyfile: str
