@@ -21,7 +21,7 @@ fi
 # redirect to the root, which is exactly what the split cache prevents.
 viewcache_stamp="/data/grocy/.viewcache-version"
 grocy_version=$(sha256sum /var/www/grocy/version.json | cut -d' ' -f1)
-if [[ "$(cat "${viewcache_stamp}" 2>/dev/null)" != "${grocy_version}" ]]; then
+if [[ "$(cat "${viewcache_stamp}" 2> /dev/null)" != "${grocy_version}" ]]; then
     bashio::log.debug 'Grocy version changed, clearing the view cache...'
     rm -f -r /data/grocy/viewcache
 fi

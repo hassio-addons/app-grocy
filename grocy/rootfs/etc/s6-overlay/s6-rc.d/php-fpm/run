@@ -104,7 +104,7 @@ fi
 if bashio::config.has_value 'printers.label_printer.params'; then
     # Printing fails if Grocy gets anything else than a JSON object
     if GROCY_LABEL_PRINTER_PARAMS=$(bashio::config 'printers.label_printer.params' \
-        | jq -c -e -s 'select(length == 1)[0] | objects' 2>/dev/null)
+        | jq -c -e -s 'select(length == 1)[0] | objects' 2> /dev/null)
     then
         export GROCY_LABEL_PRINTER_PARAMS
     else
