@@ -92,10 +92,6 @@ if bashio::config.false 'tweaks.stock_product_opened_tracking'; then
     export GROCY_FEATURE_FLAG_STOCK_PRODUCT_OPENED_TRACKING=""
 fi
 
-if bashio::config.false 'tweaks.stock_count_opened_products_against_minimum_stock_amount'; then
-    export GROCY_FEATURE_SETTING_STOCK_COUNT_OPENED_PRODUCTS_AGAINST_MINIMUM_STOCK_AMOUNT=""
-fi
-
 if bashio::config.has_value 'printers.label_printer.webhook'; then
     GROCY_LABEL_PRINTER_WEBHOOK="$(bashio::config 'printers.label_printer.webhook')"
     export GROCY_LABEL_PRINTER_WEBHOOK

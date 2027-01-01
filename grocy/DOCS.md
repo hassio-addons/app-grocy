@@ -62,7 +62,6 @@ tweaks:
   stock_price_tracking: true
   stock_product_freezing: true
   stock_product_opened_tracking: true
-  stock_count_opened_products_against_minimum_stock_amount: true
 log_level: info
 ssl: false
 certfile: fullchain.pem
@@ -215,7 +214,6 @@ The following sub features can be enabled or disabled:
 - `stock_price_tracking`
 - `stock_product_freezing`
 - `stock_product_opened_tracking`
-- `stock_count_opened_products_against_minimum_stock_amount`
 
 Set it `true` to enable it, `false` otherwise.
 
@@ -224,6 +222,10 @@ equal Sunday:
 
 - `calendar_first_day_of_week`
 - `meal_plan_first_day_of_week`
+
+**Note:** _The `stock_count_opened_products_against_minimum_stock_amount` option is
+gone, as Grocy has a setting for each product instead: "Treat opened as out of
+stock". You can find the default for new products in the stock settings of Grocy._
 
 ### Option: `grocy_ingress_user`
 
