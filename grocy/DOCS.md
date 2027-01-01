@@ -62,7 +62,6 @@ tweaks:
   stock_price_tracking: true
   stock_product_freezing: true
   stock_product_opened_tracking: true
-  stock_count_opened_products_against_minimum_stock_amount: true
 log_level: info
 ssl: false
 certfile: fullchain.pem
@@ -100,6 +99,9 @@ The certificate file to use for SSL.
 
 **Note**: _The file MUST be stored in `/ssl/`, which is the default_
 
+A renewed certificate, like the ones from Let's Encrypt, is used within an hour.
+There is no need to restart the app for that.
+
 ### Option: `keyfile`
 
 The private key file to use for SSL.
@@ -108,7 +110,11 @@ The private key file to use for SSL.
 
 ### Option: `culture`
 
-Is used for setting the language. Choose between:
+Sets the default language of Grocy.
+
+Grocy first looks at the language that a user chose in their settings in Grocy,
+and then at the languages of their browser. It uses this option if it doesn't
+have any of those. Choose between:
 
 - `ca` (Catalan)
 - `cs` (Czech)
@@ -208,7 +214,6 @@ The following sub features can be enabled or disabled:
 - `stock_price_tracking`
 - `stock_product_freezing`
 - `stock_product_opened_tracking`
-- `stock_count_opened_products_against_minimum_stock_amount`
 
 Set it `true` to enable it, `false` otherwise.
 
@@ -218,6 +223,10 @@ equal Sunday:
 - `calendar_first_day_of_week`
 - `meal_plan_first_day_of_week`
 
+**Note:** _The `stock_count_opened_products_against_minimum_stock_amount` option is
+gone, as Grocy has a setting for each product instead: "Treat opened as out of
+stock". You can find the default for new products in the stock settings of Grocy._
+
 ### Option: `grocy_ingress_user`
 
 Allows you to specify a default ingress user if desired (e.g. `admin`).
@@ -226,13 +235,18 @@ If no ingress user is set, the default login authentication is used.
 
 ### Option: `ha_user`
 
-Allows you to use native home assistant login through ingress.
+Set this to `true` to log in to Grocy with your Home Assistant user when you
+open it from Home Assistant. The `grocy_ingress_user` option is ignored then.
+It is `false` by default.
 
-Set to `true` to enable this, `false` otherwise.
+Your Home Assistant username is used as the Grocy username. If Grocy doesn't
+have that user yet, it is created.
 
-When `true`,
- The current user accessing ingress is forwarded to grocy.  
- `grocy_ingress_user` option is ignored
+**Note**: _Users that are created this way have all permissions in Grocy. You can
+change that in Grocy, in the user management._
+
+Home Assistant users without a username, and everyone who opens Grocy directly
+on its port, still use the login of Grocy.
 
 ### Option: `printers`
 
@@ -243,10 +257,14 @@ Configures label and thermal printer support.
 Set `printers.label_printer.enabled` to `true` to enable label printing via a webhook.
 
 - `enabled`: Set to `true` to enable, `false` otherwise.
-- `webhook`: The URI that Grocy will POST to when asked to print a label.
+- `webhook`: The URI that Grocy will POST to when asked to print a label. It gets
+  the details of the label as JSON.
 - `run_server`: Set to `false` to call the webhook client-side instead of server-side.
-- `params`: Additional parameters supplied to the webhook.
-- `hook_json`: Set to `true` to POST as JSON, `false` to use regular form-encoded variables.
+- `params`: Additional parameters supplied to the webhook, as a JSON object. Put it
+  between single quotes if you edit the configuration in YAML, for example:
+  `'{"font_family": "Arial", "font_size": 40}'`. What you can use here depends on
+  your label printer software. If you don't set this option, Grocy sends
+  `{"font_family": "Source Sans Pro (Regular)"}`.
 
 #### Thermal printer
 

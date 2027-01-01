@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.11
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.1.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -14,33 +14,33 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY patches /patches
 
 # Setup base
-ARG GROCY_VERSION="v4.7.1"
+ARG GROCY_VERSION="v4.8.1"
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache \
-        nginx=1.30.7-r0 \
-        php85-ctype=8.5.13-r0 \
-        php85-exif=8.5.13-r0 \
-        php85-fileinfo=8.5.13-r0 \
-        php85-fpm=8.5.13-r0 \
-        php85-gd=8.5.13-r0 \
-        php85-iconv=8.5.13-r0 \
-        php85-intl=8.5.13-r0 \
-        php85-ldap=8.5.13-r0 \
-        php85-mbstring=8.5.13-r0 \
-        php85-pdo_sqlite=8.5.13-r0 \
-        php85-pdo=8.5.13-r0 \
-        php85-simplexml=8.5.13-r0 \
-        php85-tokenizer=8.5.13-r0 \
-        php85-openssl=8.5.13-r0 \
-        php85=8.5.13-r0 \
+        nginx=1.30.9-r0 \
+        php85-ctype=8.5.14-r0 \
+        php85-exif=8.5.14-r0 \
+        php85-fileinfo=8.5.14-r0 \
+        php85-fpm=8.5.14-r0 \
+        php85-gd=8.5.14-r0 \
+        php85-iconv=8.5.14-r0 \
+        php85-intl=8.5.14-r0 \
+        php85-ldap=8.5.14-r0 \
+        php85-mbstring=8.5.14-r0 \
+        php85-pdo_sqlite=8.5.14-r0 \
+        php85-pdo=8.5.14-r0 \
+        php85-simplexml=8.5.14-r0 \
+        php85-tokenizer=8.5.14-r0 \
+        php85-openssl=8.5.14-r0 \
+        php85=8.5.14-r0 \
     \
     && apk add --no-cache --virtual .build-dependencies \
-        git=2.54.1-r0 \
-        nodejs=24.22.3-r0 \
-        npm=11.12.1-r0 \
+        git=2.56.1-r0 \
+        nodejs=26.15.1-r0 \
+        npm=12.2.3-r0 \
         patch=2.8.1-r0 \
-        php85-phar=8.5.13-r0 \
+        php85-phar=8.5.14-r0 \
     \
     && git clone --branch "${GROCY_VERSION}" --depth=1 \
         https://github.com/grocy/grocy.git /var/www/grocy \
@@ -52,6 +52,7 @@ RUN \
     \
     && php85 /usr/local/bin/composer install --no-dev \
     && npm install \
+        --allow-git=root \
         --no-audit \
         --no-fund \
         --no-update-notifier \

@@ -7,9 +7,10 @@
 
 # Generate Ingress PHP-FPM configuration
 bashio::var.json \
-    interface "$(bashio::app.ip_address)" \
     grocy_user "$(bashio::config 'grocy_ingress_user')" \
     ha_user "^$(bashio::config 'ha_user')" \
+    interface "$(bashio::app.ip_address)" \
+    port "^$(bashio::app.ingress_port)" \
     | tempio \
         -template /etc/nginx/templates/ingress.gtpl \
         -out /etc/nginx/servers/ingress.conf
@@ -24,4 +25,10 @@ if bashio::var.has_value "$(bashio::app.port 80)"; then
         | tempio \
             -template /etc/nginx/templates/direct.gtpl \
             -out /etc/nginx/servers/direct.conf
+fi
+
+# NGINX doesn't start if it has to listen on IPv6 while the kernel lacks it
+if ! bashio::fs.file_exists '/proc/net/if_inet6'; then
+    find /etc/nginx/servers -type f -name '*.conf' \
+        -exec sed -i '/listen \[::\]/d' {} +
 fi
