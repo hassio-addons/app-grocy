@@ -7,8 +7,9 @@
 
 # Generate Ingress PHP-FPM configuration
 bashio::var.json \
-    interface "$(bashio::app.ip_address)" \
     grocy_user "$(bashio::config 'grocy_ingress_user')" \
+    interface "$(bashio::app.ip_address)" \
+    port "^$(bashio::app.ingress_port)" \
     | tempio \
         -template /etc/nginx/templates/ingress.gtpl \
         -out /etc/nginx/servers/ingress.conf
