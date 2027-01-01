@@ -1,12 +1,12 @@
 #!/command/with-contenv bashio
 # ==============================================================================
 # Home Assistant Community Add-on: Grocy
-# Runs the Nginx daemon
+# Runs the NGINX daemon
 # ==============================================================================
 
 # Wait for PHP-FPM to become available
 bashio::net.wait_for 9002
 
-bashio::log.info "Starting NGinx...."
+bashio::log.info "Starting NGINX..."
 
 exec nginx
