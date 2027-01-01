@@ -114,10 +114,6 @@ if bashio::config.has_value 'printers.label_printer.params'; then
     fi
 fi
 
-if bashio::config.true 'printers.label_printer.hook_json'; then
-    export GROCY_LABEL_PRINTER_HOOK_JSON=1
-fi
-
 if bashio::config.false 'printers.thermal_printer.print_quantity_name'; then
     export GROCY_TPRINTER_PRINT_QUANTITY_NAME=""
 fi

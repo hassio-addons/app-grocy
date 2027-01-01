@@ -242,14 +242,14 @@ Configures label and thermal printer support.
 Set `printers.label_printer.enabled` to `true` to enable label printing via a webhook.
 
 - `enabled`: Set to `true` to enable, `false` otherwise.
-- `webhook`: The URI that Grocy will POST to when asked to print a label.
+- `webhook`: The URI that Grocy will POST to when asked to print a label. It gets
+  the details of the label as JSON.
 - `run_server`: Set to `false` to call the webhook client-side instead of server-side.
 - `params`: Additional parameters supplied to the webhook, as a JSON object. Put it
   between single quotes if you edit the configuration in YAML, for example:
   `'{"font_family": "Arial", "font_size": 40}'`. What you can use here depends on
   your label printer software. If you don't set this option, Grocy sends
   `{"font_family": "Source Sans Pro (Regular)"}`.
-- `hook_json`: Set to `true` to POST as JSON, `false` to use regular form-encoded variables.
 
 #### Thermal printer
 
