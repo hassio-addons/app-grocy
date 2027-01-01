@@ -111,7 +111,11 @@ The private key file to use for SSL.
 
 ### Option: `culture`
 
-Is used for setting the language. Choose between:
+Sets the default language of Grocy.
+
+Grocy first looks at the language that a user chose in their settings in Grocy,
+and then at the languages of their browser. It uses this option if it doesn't
+have any of those. Choose between:
 
 - `ca` (Catalan)
 - `cs` (Czech)
