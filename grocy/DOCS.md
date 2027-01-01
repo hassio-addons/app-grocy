@@ -233,6 +233,21 @@ Allows you to specify a default ingress user if desired (e.g. `admin`).
 
 If no ingress user is set, the default login authentication is used.
 
+### Option: `ha_user`
+
+Set this to `true` to log in to Grocy with your Home Assistant user when you
+open it from Home Assistant. The `grocy_ingress_user` option is ignored then.
+It is `false` by default.
+
+Your Home Assistant username is used as the Grocy username. If Grocy doesn't
+have that user yet, it is created.
+
+**Note**: _Users that are created this way have all permissions in Grocy. You can
+change that in Grocy, in the user management._
+
+Home Assistant users without a username, and everyone who opens Grocy directly
+on its port, still use the login of Grocy.
+
 ### Option: `printers`
 
 Configures label and thermal printer support.
