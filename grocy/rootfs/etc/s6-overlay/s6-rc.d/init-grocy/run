@@ -1,7 +1,7 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
 # ==============================================================================
-# Home Assistant Community Add-on: Grocy
+# Home Assistant Community App: Grocy
 # Sets up Grocy before the server starts
 # ==============================================================================
 if ! bashio::fs.directory_exists "/data/grocy"; then

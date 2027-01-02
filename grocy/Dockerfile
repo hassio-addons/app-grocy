@@ -10,7 +10,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Patches applied to the Grocy source during the build, so a Grocy update that
-# no longer matches them fails the build instead of the add-on at runtime.
+# no longer matches them fails the build instead of the app at runtime.
 COPY patches /patches
 
 # Setup base
