@@ -14,6 +14,8 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 COPY patches /patches
 
 # Setup base
+# Grocy ships a yarn.lock. Yarn installs exactly that and stops on a wrong hash,
+# npm only takes it as a hint. npm is here to check the registry signatures.
 ARG GROCY_VERSION="v4.8.1"
 # hadolint ignore=DL3003
 RUN \
@@ -41,6 +43,7 @@ RUN \
         npm=12.2.3-r0 \
         patch=2.8.1-r0 \
         php85-phar=8.5.14-r0 \
+        yarn=1.22.22-r1 \
     \
     && git clone --branch "${GROCY_VERSION}" --depth=1 \
         https://github.com/grocy/grocy.git /var/www/grocy \
@@ -51,12 +54,13 @@ RUN \
     && patch -p1 < /patches/fix_viewcache_isolation.patch \
     \
     && php85 /usr/local/bin/composer install --no-dev \
-    && npm install \
-        --allow-git=root \
-        --no-audit \
-        --no-fund \
-        --no-update-notifier \
-        --omit=dev \
+    && yarn install \
+        --frozen-lockfile \
+        --ignore-scripts \
+        --modules-folder node_modules \
+        --non-interactive \
+        --production \
+    && npm audit signatures --no-update-notifier \
     \
     && mv /var/www/grocy/node_modules /var/www/grocy/public/packages \
     && npm cache clean --force \
@@ -71,6 +75,7 @@ RUN \
         /root/.npm \
         /tmp/* \
         /usr/local/bin/composer \
+        /usr/local/share/.cache \
         /var/www/grocy/.git \
         /var/www/grocy/.tx \
         /var/www/grocy/.vscode \
