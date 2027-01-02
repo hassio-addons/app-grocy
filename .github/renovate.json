@@ -72,7 +72,8 @@
         "alpine_3_25/php85-pdo_sqlite",
         "alpine_3_25/php85-phar",
         "alpine_3_25/php85-simplexml",
-        "alpine_3_25/php85-tokenizer"
+        "alpine_3_25/php85-tokenizer",
+        "alpine_3_25/yarn"
       ],
       "registryUrls": [
         "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/"
