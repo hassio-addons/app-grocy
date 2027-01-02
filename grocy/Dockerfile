@@ -64,6 +64,7 @@ RUN \
     \
     && mv /var/www/grocy/node_modules /var/www/grocy/public/packages \
     && npm cache clean --force \
+    && yarn cache clean \
     && apk del --no-cache --purge .build-dependencies \
     \
     && find /var/www/ -type f -name "*.md" -depth -exec rm -f {} \; \
