@@ -72,7 +72,7 @@ keyfile: privkey.pem
 
 ### Option: `log_level`
 
-The `log_level` option controls the level of log output by the addon and can
+The `log_level` option controls the level of log output by the app and can
 be changed to be more or less verbose, which might be useful when you are
 dealing with an unknown issue. Possible values are:
 
@@ -272,7 +272,7 @@ Thermal printers are receipt printers that support the ESC/POS protocol.
 See [ESC/POS protocol][escpos] for more information.
 
 **Note:** _Only network printers are supported when running as a Home Assistant
-add-on. Direct USB/serial printer connections are not available in the
+app. Direct USB/serial printer connections are not available in the
 containerized environment._
 
 Set `printers.thermal_printer.enabled` to `true` to enable thermal printing.

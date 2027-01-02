@@ -22,7 +22,7 @@ index 73515c7..fcf3d5f 100644
  }
 +
 +// Create the viewcache folder if it doesn't exist.
-+// This add-on serves ingress and direct access from two PHP-FPM pools that have
++// This app serves ingress and direct access from two PHP-FPM pools that have
 +// a different GROCY_BASE_URL, so every configuration gets its own cache folder.
 +// Sharing one folder makes each pool wipe the other's cache and redirect to the
 +// root on every request.
